@@ -2803,3 +2803,12 @@ body::before {
 .evidencia-relacionadas { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.8; }
 .evidencia-pdf { display:inline-block; margin-top:10px; font-size:0.82rem; font-weight:600; color:#4facfe; text-decoration:none; }
 .evidencia-pdf:hover { text-decoration: underline; }
+
+/* Resultados oficiales de metas medidas (resultados.js) */
+.meta-resultado-card { margin-top: 8px; font-size: 0.82rem; color: var(--text-secondary, #cfd3dc); }
+.resultado-oficial .resultado-tabla { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 6px; }
+.resultado-oficial .resultado-tabla th, .resultado-oficial .resultado-tabla td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; }
+.resultado-oficial .resultado-tabla th { font-weight: 600; opacity: 0.8; }
+.resultado-oficial .cumple { color: var(--estado-lograda, #38ef7d); font-weight: 600; white-space: nowrap; }
+.resultado-oficial .no-cumple { color: var(--estado-no-lograda, #ff4b2b); font-weight: 600; white-space: nowrap; }
+.resultado-oficial .resultado-nota { margin-top: 8px; font-size: 0.82rem; opacity: 0.85; }

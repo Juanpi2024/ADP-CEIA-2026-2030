@@ -130,6 +130,11 @@ function loadData() {
         }
     }
 
+    // Metas de Resultados ya medidas: fijar estado y avance oficiales
+    if (typeof aplicarResultadosOficiales === 'function' && aplicarResultadosOficiales(state.metas)) {
+        localStorage.setItem('adp_metas', JSON.stringify(state.metas));
+    }
+
     // Luego intentar sincronizar con Google Sheets
     syncFromSheets();
 }
@@ -201,6 +206,7 @@ async function syncFromSheets() {
                 ...meta,
                 fechaCumplimiento: normalizarFecha(meta.fechaCumplimiento)
             }));
+            if (typeof aplicarResultadosOficiales === 'function') aplicarResultadosOficiales(state.metas);
             localStorage.setItem('adp_metas', JSON.stringify(state.metas));
             console.log('Metas cargadas desde Sheets:', data.metas.length);
         } else {
@@ -525,6 +531,7 @@ function createMetaCard(meta) {
             <div class="meta-body">
                 <p class="meta-indicador">${meta.indicador}</p>
                 ${metaAnual ? `<p class="meta-indicador" style="margin-top: 8px; color: var(--accent-cyan);"><strong>Meta ${state.currentYear}:</strong> ${metaAnual}</p>` : ''}
+                ${typeof renderResultadoOficialCard === 'function' ? renderResultadoOficialCard(meta.id) : ''}
             </div>
             <div class="meta-footer">
                 <div class="meta-info">
@@ -730,6 +737,8 @@ function openDetalleModal(metaId) {
             <p style="white-space: pre-line">${meta.mediosVerificacion}</p>
         </div>
         ` : ''}
+
+        ${typeof renderResultadoOficial === 'function' ? renderResultadoOficial(meta.id) : ''}
 
         ${renderSeccionEvidenciasMeta(meta.id)}
         
@@ -2896,7 +2905,9 @@ function etiquetaBotonEvidencia(ev) {
     const n = ev.imagenes.length;
     const base = ev.tipoEvidencia === 'acta'
         ? `📄 Ver acta (${n} página${n > 1 ? 's' : ''})`
-        : `📷 Ver evidencia (${n} imagen${n > 1 ? 'es' : ''})`;
+        : ev.tipoEvidencia === 'estadistica'
+            ? `📊 Ver documento (${n} página${n > 1 ? 's' : ''})`
+            : `📷 Ver evidencia (${n} imagen${n > 1 ? 'es' : ''})`;
     return base + (ev.estado === 'reprogramada' ? ' · Reprogramada' : '');
 }
 
@@ -2926,13 +2937,14 @@ function renderEvidenciaCard(ev, opciones = {}) {
                 <div class="evidencia-badges">
                     <span class="evidencia-estado" style="--estado-color: ${estado.color}">${estado.nombre}</span>
                     ${ev.tipoEvidencia === 'acta' ? '<span class="evidencia-tipo-badge">📄 Acta</span>' : ''}
+                    ${ev.tipoEvidencia === 'estadistica' ? '<span class="evidencia-tipo-badge">📊 Estadística</span>' : ''}
                     ${meta && !opciones.ocultarMeta ? `<span class="evidencia-meta-badge" style="background:${dimension.color}">Meta ${meta.id.replace('meta-', '')} · ${meta.nombre}</span>` : ''}
                     ${opciones.ocultarMeta && opciones.metaActual && ev.metaId !== opciones.metaActual && meta ? `<span class="evidencia-meta-badge secundaria">Principal: Meta ${meta.id.replace('meta-', '')}</span>` : ''}
                 </div>
                 <h4 class="evidencia-titulo">${ev.titulo}</h4>
                 <p class="evidencia-sub">${ev.tipoDocumento} · ${ev.fechaTexto}</p>
                 <dl class="evidencia-datos">
-                    <div><dt>${ev.tipoEvidencia === 'acta' ? 'Aporte ADP' : 'Indicador'}</dt><dd>${ev.indicadorDocumento}</dd></div>
+                    <div><dt>${ev.tipoEvidencia === 'acta' || ev.tipoEvidencia === 'estadistica' ? 'Aporte ADP' : 'Indicador'}</dt><dd>${ev.indicadorDocumento}</dd></div>
                     <div><dt>Participantes</dt><dd>${ev.participantes}</dd></div>
                     <div><dt>Responsable</dt><dd>${ev.responsable}</dd></div>
                     ${ev.firmante ? `<div><dt>Firma</dt><dd>${ev.firmante}</dd></div>` : ''}
@@ -2942,7 +2954,8 @@ function renderEvidenciaCard(ev, opciones = {}) {
                     const m = METAS_INICIALES.find(x => x.id === id);
                     return m ? `Meta ${id.replace('meta-', '')} (${m.nombre})` : id;
                 }).join(', ')}</p>` : ''}
-                ${ev.pdf ? `<a class="evidencia-pdf" href="${ev.pdf}" target="_blank" rel="noopener">⬇️ Abrir acta en PDF</a>` : ''}
+                ${ev.pdf ? `<a class="evidencia-pdf" href="${ev.pdf}" target="_blank" rel="noopener">⬇️ Abrir ${ev.tipoEvidencia === 'acta' ? 'acta' : 'documento'} en PDF</a>` : ''}
+                ${(ev.pdfs || []).map(d => `<a class="evidencia-pdf" href="${d.src}" target="_blank" rel="noopener">⬇️ ${d.nombre} (PDF)</a>`).join(' ')}
             </div>
         </article>
     `;
@@ -3003,7 +3016,7 @@ function renderEvidencias() {
 
     const lista = getEvidenciasADP()
         .filter(ev => filtrosEvidencias.meta === 'all' || evidenciaTocaMeta(ev, filtrosEvidencias.meta))
-        .filter(ev => filtrosEvidencias.tipo === 'all' || (filtrosEvidencias.tipo === 'acta') === (ev.tipoEvidencia === 'acta'))
+        .filter(ev => filtrosEvidencias.tipo === 'all' || (ev.tipoEvidencia || 'informe') === filtrosEvidencias.tipo)
         .filter(ev => filtrosEvidencias.estado === 'all' || ev.estado === filtrosEvidencias.estado)
         .sort((a, b) => b.fecha.localeCompare(a.fecha));
 
