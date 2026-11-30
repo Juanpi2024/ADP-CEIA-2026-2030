@@ -295,8 +295,8 @@ const METAS_INICIALES = [
         nombre: 'Matrícula y Asistencia',
         indicador: 'Aumentar progresivamente el porcentaje del indicador de eficiencia interna matrícula y asistencia. Matrícula: ≥ 136 estudiantes. Asistencia: ≥ 60%.',
         ponderacion: 6.25,
-        avance: 25,
-        estado: 'progreso',
+        avance: 100,
+        estado: 'lograda',
         fechaCumplimiento: '2026-12-15',
         mediosVerificacion: '1. Copia de los Registros, bases de datos o índices del establecimiento.\n2. Informes de la Superintendencia de Educación Escolar y de la Agencia de Calidad de la Educación.',
         metaAnual: {
@@ -313,8 +313,8 @@ const METAS_INICIALES = [
         nombre: 'Promoción y Repitencia',
         indicador: 'Aumentar progresivamente el porcentaje de promoción y disminuir indicador de repitencia. Promoción: ≥ 64.3%. Repitencia: ≤ 10%.',
         ponderacion: 6.25,
-        avance: 25,
-        estado: 'progreso',
+        avance: 63,
+        estado: 'no-lograda',
         fechaCumplimiento: '2026-12-15',
         mediosVerificacion: '1. Copia de los Registros, bases de datos o índices del establecimiento.\n2. Informes de la Superintendencia de Educación Escolar y de la Agencia de Calidad de la Educación.',
         metaAnual: {
@@ -331,8 +331,8 @@ const METAS_INICIALES = [
         nombre: 'Aprobación Lenguaje',
         indicador: 'Porcentaje de aprobación de estudiantes en Comprensión de Lectura asignatura de lenguaje y literatura. Subir o mantener la aprobación del 85%.',
         ponderacion: 5,
-        avance: 25,
-        estado: 'progreso',
+        avance: 88,
+        estado: 'no-lograda',
         fechaCumplimiento: '2026-12-15',
         mediosVerificacion: '1. Copia de los Registros, bases de datos o índices del establecimiento.\n2. Informes de la Superintendencia de Educación Escolar y de la Agencia de Calidad de la Educación.',
         metaAnual: {
@@ -349,8 +349,8 @@ const METAS_INICIALES = [
         nombre: 'Aprobación Matemática',
         indicador: 'Porcentaje de aprobación de estudiantes en asignatura de Matemática. Subir o mantener la aprobación del 82%.',
         ponderacion: 7.5,
-        avance: 25,
-        estado: 'progreso',
+        avance: 78,
+        estado: 'no-lograda',
         fechaCumplimiento: '2026-12-15',
         mediosVerificacion: '1. Copia de los Registros, bases de datos o índices del establecimiento.\n2. Informes de la Superintendencia de Educación Escolar y de la Agencia de Calidad de la Educación.',
         metaAnual: {

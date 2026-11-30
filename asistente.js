@@ -278,6 +278,8 @@ function asContextoIA() {
         lineas.push(`  Medios de verificación: ${(m.mediosVerificacion || '').replace(/\n/g, ' ')}`);
         lineas.push(`  Evidencias con documento: ${e.detalle} Faltan: ${e.req.tipo === 'conteo' ? e.faltan : (e.faltan ? 'documentos de respaldo' : 'nada')}.`);
         if (e.actsCal.length) lineas.push(`  Actividades del calendario asociadas sin documento: ${e.actsCal.map(a => `${a.fecha} ${a.titulo}`).join('; ')}`);
+        const r = (typeof getResultadoOficial === 'function') ? getResultadoOficial(m.id) : null;
+        if (r) lineas.push(`  Resultado oficial ${r.anio} (cierre ${r.fechaCierre}): ${r.indicadores.map(i => `${i.nombre} ${i.resultado} vs meta ${i.meta} (${i.cumple ? 'cumple' : 'no cumple'})`).join('; ')}. ${r.nota}`);
     });
     lineas.push('', 'EVIDENCIAS DOCUMENTALES CARGADAS:');
     asEvidencias().forEach(ev => {

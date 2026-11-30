@@ -528,6 +528,58 @@ const EVIDENCIAS_ADP = [
             { src: "evidencias/actas/2026-08-20_acta_consejo_profesores-2.jpg", descripcion: "Acta 20 de agosto de 2026, página 2 de 3" },
             { src: "evidencias/actas/2026-08-20_acta_consejo_profesores-3.jpg", descripcion: "Acta 20 de agosto de 2026, página 3 de 3" }
         ]
+    },
+
+    // === ESTADÍSTICA DE RESULTADOS 2026 (agregada 30-11-2026) ===
+    // Solo documentos agregados: las actas finales con nombres, RUN y notas quedan en UTP y no se publican.
+    {
+        id: 'ev-estadistica-2026-resumen',
+        tipoEvidencia: 'estadistica',
+        titulo: 'Resumen estadístico de resultados 2026 (metas 13 a 16)',
+        tipoDocumento: 'Consolidado de actas finales e informes SIGE',
+        fecha: '2026-11-30',
+        fechaTexto: '30 de noviembre de 2026',
+        metaId: 'meta-13',
+        metasRelacionadas: ['meta-14', 'meta-15', 'meta-16'],
+        indicadorDocumento: 'Medio de verificación de Resultados: registros, bases de datos o índices del establecimiento. Matrícula 137 y asistencia 61,5% (cumple); promoción 63,5%, repitencia 36,5%, Lenguaje 75,2% y Matemática 64,2% (no cumple).',
+        estado: 'realizada',
+        participantes: '201 registros de matrícula (196 personas), 137 con matrícula final',
+        responsable: 'Dirección / UTP',
+        firmante: '',
+        resumen: 'Consolidado de las 9 actas de calificaciones finales y los 4 informes SIGE por curso: matrícula, situación final, asistencia y aprobación de Lenguaje y Matemática. 37 estudiantes con asistencia bajo 50% explican 35 de los 50 reprobados; con asistencia de al menos 50% la aprobación es 95,0% en Lenguaje y 83,0% en Matemática.',
+        pdf: 'evidencias/estadistica-2026/2026-11-30_resumen_estadistico_resultados.pdf',
+        imagenes: [
+            { src: 'evidencias/estadistica-2026/2026-11-30_resumen_estadistico_resultados-1.jpg', descripcion: 'Resumen estadístico 2026, página 1 de 2' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_resumen_estadistico_resultados-2.jpg', descripcion: 'Resumen estadístico 2026, página 2 de 2 (Lenguaje y Matemática por curso)' }
+        ]
+    },
+    {
+        id: 'ev-estadistica-2026-sige',
+        tipoEvidencia: 'estadistica',
+        titulo: 'Informes de Rendimiento Escolar SIGE 2026 por modalidad',
+        tipoDocumento: 'Informe de Rendimiento Escolar (SIGE)',
+        fecha: '2026-11-30',
+        fechaTexto: '30 de noviembre de 2026',
+        metaId: 'meta-14',
+        metasRelacionadas: ['meta-13'],
+        indicadorDocumento: 'Medio de verificación oficial de matrícula, retiros, promovidos y reprobados por nivel y sexo.',
+        estado: 'realizada',
+        participantes: 'Básica adultos, Media HC adultos, Media TP Industrial y Media TP Técnica',
+        responsable: 'Dirección',
+        firmante: 'Juan José Araya Chandía, Director',
+        resumen: 'Cuatro informes emitidos desde SIGE el 30-11-2026. Totales: 201 registros, 64 retirados, 87 promovidos y 50 reprobados. SIGE rotula «Matrícula Final» un total que incluye retiros; cuadra con las actas al restar los 64 retiros.',
+        pdfs: [
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_basica.pdf', nombre: 'Básica' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_hc.pdf', nombre: 'HC' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_industrial.pdf', nombre: 'Industrial' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_tecnica.pdf', nombre: 'Técnica' }
+        ],
+        imagenes: [
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_basica.jpg', descripcion: 'Rendimiento Escolar SIGE 2026: 7° y 8° básico' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_hc.jpg', descripcion: 'Rendimiento Escolar SIGE 2026: Media HC' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_industrial.jpg', descripcion: 'Rendimiento Escolar SIGE 2026: Media TP Industrial' },
+            { src: 'evidencias/estadistica-2026/2026-11-30_rendimiento_sige_tecnica.jpg', descripcion: 'Rendimiento Escolar SIGE 2026: Media TP Técnica' }
+        ]
     }
 ];
 
